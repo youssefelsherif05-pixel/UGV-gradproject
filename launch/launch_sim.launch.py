@@ -9,7 +9,7 @@ from launch.actions import (
     ExecuteProcess,
     TimerAction,
 )
-from launch.substitutions import LaunchConfiguration
+from launch.substitutions import Command, LaunchConfiguration
 
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
@@ -36,7 +36,10 @@ def generate_launch_description():
 
     # Robot description
     robot_description = ParameterValue(
-        Path(pkg_share, "description", "tracked_vehicle.urdf").read_text(),
+        Command([
+            "xacro ",
+            os.path.join(pkg_share, "description", "tracked_vehicle.urdf.xacro"),
+        ]),
         value_type=str,
     )
 

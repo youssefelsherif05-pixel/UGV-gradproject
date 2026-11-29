@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<robot name="tracked_vehicle" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="tracked_chassis.xacro"/>
+  <xacro:include filename="tracked_tracks.xacro"/>
+  <xacro:include filename="tracked_lidar.xacro"/>
+</robot>
