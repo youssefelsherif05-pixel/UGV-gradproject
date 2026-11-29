@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 
 from ament_index_python.packages import get_package_share_directory
 
@@ -12,7 +13,6 @@ from launch.substitutions import LaunchConfiguration
 
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
-from launch.substitutions import Command
 
 
 def generate_launch_description():
@@ -36,12 +36,7 @@ def generate_launch_description():
 
     # Robot description
     robot_description = ParameterValue(
-        Command([
-            "xacro ",
-            os.path.join(pkg_share, "description", "robot.urdf.xacro"),
-            " use_ros2_control:=false",
-            " sim_mode:=true",
-        ]),
+        Path(pkg_share, "description", "tracked_vehicle.urdf").read_text(),
         value_type=str,
     )
 
