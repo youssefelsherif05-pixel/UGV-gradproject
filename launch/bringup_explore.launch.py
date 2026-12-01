@@ -5,6 +5,7 @@ from launch import LaunchDescription
 from launch.actions import (
     DeclareLaunchArgument, EmitEvent, ExecuteProcess,
     IncludeLaunchDescription, LogInfo, RegisterEventHandler,
+    SetEnvironmentVariable,
 )
 from launch.conditions import IfCondition
 from launch.event_handlers import OnProcessExit
@@ -42,7 +43,7 @@ def generate_launch_description():
     world_arg = DeclareLaunchArgument(
         'world',
         default_value=os.path.join(
-            share, 'worlds', 'small_test_room.sdf'),
+            share, 'worlds', 'medium_test_room.sdf'),
     )
     explorer_arg = DeclareLaunchArgument(
         'start_explorer', default_value='true')
@@ -77,13 +78,14 @@ def generate_launch_description():
         package='rviz2',
         executable='rviz2',
         arguments=['-d', os.path.join(share, 'rviz', 'exploration.rviz')],
+        parameters=[{'use_sim_time': True}],
         condition=IfCondition(LaunchConfiguration('show_rviz')),
         output='screen',
     )
     explorer = Node(
         package='articubot_one',
         executable='frontier_explorer.py',
-        parameters=[{'use_sim_time': True}],
+        parameters=[{'use_sim_time': True}, {'clearance_m': 0.70}],
         condition=IfCondition(LaunchConfiguration('start_explorer')),
         output='screen',
     )
@@ -103,6 +105,11 @@ def generate_launch_description():
         then_start(scan_ready, [slam, map_ready, gazebo_gui], '/scan'),
         then_start(map_ready, [nav2, nav_ready, rviz], '/map'),
         then_start(nav_ready, [explorer], 'Nav2'),
+        SetEnvironmentVariable(
+            'IGN_GAZEBO_RESOURCE_PATH',
+            os.path.dirname(share) + ':' +
+            os.environ.get('IGN_GAZEBO_RESOURCE_PATH', ''),
+        ),
         sim,
         scan_ready,
     ])
