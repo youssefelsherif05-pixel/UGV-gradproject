@@ -12,7 +12,7 @@
         <mesh filename="package://articubot_one/description/meshes/chassis.stl" scale="0.001 0.001 0.001" />
       </geometry>
       <material name="chassis">
-        <color rgba="0.70 0.76 0.84 0.6" />
+        <color rgba="0.95 0.35 0.05 1.0" />
       </material>
     </visual>
     <collision>

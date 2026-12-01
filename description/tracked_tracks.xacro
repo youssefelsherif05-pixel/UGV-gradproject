@@ -6,7 +6,7 @@
         <mesh filename="package://articubot_one/description/meshes/track_left.stl" scale="0.001 0.001 0.001" />
       </geometry>
       <material name="track">
-        <color rgba="0.18 0.18 0.20 1" />
+        <color rgba="0.02 0.02 0.02 1.0" />
       </material>
     </visual>
     <inertial>
@@ -351,7 +351,7 @@
         <mesh filename="package://articubot_one/description/meshes/track_right.stl" scale="0.001 0.001 0.001" />
       </geometry>
       <material name="track">
-        <color rgba="0.18 0.18 0.20 1" />
+        <color rgba="0.02 0.02 0.02 1.0" />
       </material>
     </visual>
     <inertial>
