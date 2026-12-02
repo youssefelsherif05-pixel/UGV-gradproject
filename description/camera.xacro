@@ -2,12 +2,7 @@
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:macro name="rgb_camera" params="parent">
     <link name="camera_link">
-      <visual>
-        <geometry><box size="0.06 0.12 0.06"/></geometry>
-        <material name="camera_black">
-          <color rgba="0.12 0.12 0.12 1"/>
-        </material>
-      </visual>
+
       <collision>
         <geometry><box size="0.06 0.12 0.06"/></geometry>
       </collision>
@@ -18,11 +13,11 @@
       </inertial>
     </link>
 
-    <!-- base_link is 0.1625 m above ground: 0.1625 + 0.3875 = 0.55 m. -->
+    <!-- base_link is 0.1625 m above ground: 0.1625 + 0.7875 = 0.95 m. -->
     <joint name="camera_joint" type="fixed">
       <parent link="${parent}"/>
       <child link="camera_link"/>
-      <origin xyz="0.52 0 0.3875" rpy="0 0 0"/>
+      <origin xyz="0.40 0 0.7875" rpy="0 0 0"/>
     </joint>
 
     <link name="camera_optical_frame"/>

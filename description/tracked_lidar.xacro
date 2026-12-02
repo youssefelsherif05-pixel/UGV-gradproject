@@ -22,7 +22,7 @@
   <joint name="lidar_joint" type="fixed">
     <parent link="base_link" />
     <child link="lidar_link" />
-    <origin xyz="0.3000 0.0000 0.6300" rpy="0 0 0" />
+    <origin xyz="0.4000 0.0000 1.0375" rpy="0 0 0" />
   </joint>
   <gazebo reference="lidar_link">
     <sensor name="rplidar_a1m8" type="gpu_lidar">
