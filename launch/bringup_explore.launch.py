@@ -110,6 +110,13 @@ def generate_launch_description():
             os.path.dirname(share) + ':' +
             os.environ.get('IGN_GAZEBO_RESOURCE_PATH', ''),
         ),
+        Node(
+            package='joy', executable='joy_node', name='joy_node',
+            parameters=[os.path.join(share, 'config', 'joystick.yaml')],
+            output='screen'),
+        Node(
+            package='articubot_one', executable='ps5_control.py',
+            name='ps5_control', output='screen'),
         sim,
         scan_ready,
     ])

@@ -31,7 +31,9 @@ def generate_launch_description():
                        'waypoint_follower']
 
     remappings = [('/tf', 'tf'),
-                  ('/tf_static', 'tf_static')]
+                  ('/tf_static', 'tf_static'),
+                  ('cmd_vel', 'cmd_vel_nav'),
+                  ('/cmd_vel', '/cmd_vel_nav')]
 
     param_substitutions = {
         'use_sim_time': use_sim_time,

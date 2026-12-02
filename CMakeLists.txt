@@ -26,8 +26,8 @@ install(
 )
 
 install(PROGRAMS
-  scripts/patrol_node.py
   scripts/frontier_explorer.py
+  scripts/ps5_control.py
   DESTINATION lib/${PROJECT_NAME}
 )
 

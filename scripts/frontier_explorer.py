@@ -10,6 +10,7 @@ from action_msgs.msg import GoalStatus
 from geometry_msgs.msg import PoseStamped
 from nav2_msgs.action import NavigateToPose
 from nav_msgs.msg import OccupancyGrid
+from std_msgs.msg import Bool
 from rclpy.action import ActionClient
 from rclpy.node import Node
 from tf2_ros import Buffer, TransformListener, TransformException
@@ -31,6 +32,7 @@ class FrontierExplorer(Node):
         self.visited = []        # positions the robot actually passed
         self.coverage_start_unknown = None
         self.goal_handle = None
+        self.paused = False
         self.cancel_requested = False
         self.best_distance = float('inf')
         self.last_progress = time.monotonic()
@@ -40,7 +42,21 @@ class FrontierExplorer(Node):
         self.nav = ActionClient(self, NavigateToPose, 'navigate_to_pose')
         self.map_sub = self.create_subscription(
             OccupancyGrid, '/map', self.map_callback, 10)
+        self.create_subscription(
+            Bool, '/manual_mode', self.on_manual_mode, 10)
         self.timer = self.create_timer(2.0, self.tick)
+
+    def on_manual_mode(self, msg):
+        if msg.data == self.paused:
+            return
+        self.paused = msg.data
+        if self.paused:
+            self.get_logger().info('Paused for PS5 manual control')
+            if self.goal_handle is not None and not self.cancel_requested:
+                self.cancel_requested = True
+                self.goal_handle.cancel_goal_async()
+        else:
+            self.get_logger().info('Exploration resumed')
 
     def map_callback(self, msg):
         self.grid = np.asarray(msg.data, dtype=np.int16).reshape(
@@ -220,7 +236,7 @@ class FrontierExplorer(Node):
         return min(options, default=(None, None))[1]
 
     def tick(self):
-        if self.done or self.grid is None:
+        if self.paused or self.done or self.grid is None:
             return
 
         robot = self.robot_xy()
@@ -314,6 +330,9 @@ class FrontierExplorer(Node):
                 self.busy = False
                 self.goal_handle = None
                 return
+            if self.paused and not self.cancel_requested:
+                self.cancel_requested = True
+                self.goal_handle.cancel_goal_async()
             self.goal_handle.get_result_async().add_done_callback(
                 self.goal_result)
         except Exception as exc:
