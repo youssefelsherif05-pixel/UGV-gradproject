@@ -103,7 +103,20 @@ def generate_launch_description():
     return LaunchDescription([
         world_arg, explorer_arg, gazebo_arg, rviz_arg,
         then_start(scan_ready, [slam, map_ready, gazebo_gui], '/scan'),
-        then_start(map_ready, [nav2, nav_ready, rviz], '/map'),
+        then_start(map_ready, [
+            nav2, nav_ready, rviz,
+            Node(
+                package='articubot_one',
+                executable='person_detector.py',
+                name='person_detector',
+                parameters=[
+                    os.path.join(
+                        share, 'config', 'person_detection.yaml'),
+                    {'use_sim_time': True},
+                ],
+                output='screen',
+            ),
+        ], '/map'),
         then_start(nav_ready, [explorer], 'Nav2'),
         SetEnvironmentVariable(
             'IGN_GAZEBO_RESOURCE_PATH',

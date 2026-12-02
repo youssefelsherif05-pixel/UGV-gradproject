@@ -1,0 +1,5 @@
+person_detector:
+  ros__parameters:
+    model_file: yolov8n.pt
+    confidence: 0.50
+    inference_hz: 5.0

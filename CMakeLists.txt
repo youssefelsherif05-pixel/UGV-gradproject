@@ -28,6 +28,7 @@ install(
 install(PROGRAMS
   scripts/frontier_explorer.py
   scripts/ps5_control.py
+  scripts/person_detector.py
   DESTINATION lib/${PROJECT_NAME}
 )
 
