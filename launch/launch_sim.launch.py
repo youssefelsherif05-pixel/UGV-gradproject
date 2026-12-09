@@ -68,7 +68,7 @@ def generate_launch_description():
         arguments=[
             "-topic", "robot_description",
             "-name", "articubot",
-            "-z", "0.1",
+            "-x", "0", "-y", "-14", "-z", "0.15", "-Y", "1.5708",
         ],
         output="screen",
     )
