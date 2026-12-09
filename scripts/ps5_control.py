@@ -42,13 +42,12 @@ class PS5Control(Node):
         triangle = bool(msg.buttons[2])
         if triangle and not self.previous_triangle:
             if self.manual:
-                if self.cancel_confirmed:
-                    self.manual = False
-                    self.last_nav = None
-                    self.get_logger().info('Explore mode resumed')
-                else:
-                    self.get_logger().warn(
-                        'Waiting for Nav2 goal cancellation; try Triangle again')
+                self.manual = False
+                self.last_nav = None
+                self.cancel_confirmed = True
+                self.command_pub.publish(Twist())
+                self.mode_pub.publish(Bool(data=False))
+                self.get_logger().info('Explore mode resumed')
             else:
                 self.manual = True
                 self.cancel_confirmed = False
