@@ -88,6 +88,7 @@ def generate_launch_description():
             "/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan",
             "/camera/image_raw@sensor_msgs/msg/Image[gz.msgs.Image",
             "/camera/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo",
+            "/chase/image_raw@sensor_msgs/msg/Image[gz.msgs.Image",
         ],
         parameters=[{"use_sim_time": use_sim_time}],
         output="screen",

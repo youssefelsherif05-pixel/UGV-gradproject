@@ -5,6 +5,8 @@
   <xacro:include filename="tracked_lidar.xacro"/>
   <xacro:include filename="camera.xacro"/>
   <xacro:rgb_camera parent="base_link"/>
+  <xacro:include filename="chase_camera.xacro"/>
+  <xacro:chase_camera parent="base_link"/>
   <xacro:include filename="gazebo_control.xacro"/>
   <xacro:tracked_gazebo_control/>
 </robot>

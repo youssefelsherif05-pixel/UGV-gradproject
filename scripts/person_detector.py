@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 from pathlib import Path
+import json
 
 import cv2
 import rclpy
@@ -9,7 +10,7 @@ from cv_bridge import CvBridge
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import Image
-from std_msgs.msg import Bool
+from std_msgs.msg import Bool, String
 from ultralytics import YOLO
 
 
@@ -38,6 +39,8 @@ class PersonDetector(Node):
             Image, '/camera/person_annotated', 10)
         self.detected_pub = self.create_publisher(
             Bool, '/person_detected', 10)
+        self.boxes_pub = self.create_publisher(
+            String, '/camera/person_boxes', 10)
 
         rate = max(0.5, float(self.get_parameter('inference_hz').value))
         self.create_timer(1.0 / rate, self.process_image)
@@ -67,11 +70,13 @@ class PersonDetector(Node):
             )[0]
 
             annotated = frame.copy()
+            boxes = []
             count = 0
             for box in result.boxes:
                 x1, y1, x2, y2 = (
                     int(v) for v in box.xyxy[0].tolist())
                 confidence = float(box.conf[0])
+                boxes.append([x1, y1, x2, y2, confidence])
                 cv2.rectangle(
                     annotated, (x1, y1), (x2, y2), (0, 255, 0), 2)
                 cv2.putText(
@@ -86,6 +91,7 @@ class PersonDetector(Node):
             output.header = msg.header
             self.image_pub.publish(output)
             self.detected_pub.publish(Bool(data=count > 0))
+            self.boxes_pub.publish(String(data=json.dumps(boxes)))
         except Exception as exc:
             self.get_logger().error(f'Detection failed: {exc}')
 

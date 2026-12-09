@@ -48,9 +48,9 @@ def generate_launch_description():
     explorer_arg = DeclareLaunchArgument(
         'start_explorer', default_value='true')
     gazebo_arg = DeclareLaunchArgument(
-        'show_gazebo', default_value='true')
+        'show_gazebo', default_value='false')
     rviz_arg = DeclareLaunchArgument(
-        'show_rviz', default_value='true')
+        'show_rviz', default_value='false')
 
     def include(filename, arguments=None):
         return IncludeLaunchDescription(
@@ -105,6 +105,12 @@ def generate_launch_description():
         then_start(scan_ready, [slam, map_ready, gazebo_gui], '/scan'),
         then_start(map_ready, [
             nav2, nav_ready, rviz,
+            Node(
+                package='articubot_one',
+                executable='ugv_dashboard.py',
+                name='ugv_dashboard',
+                output='screen',
+            ),
             Node(
                 package='articubot_one',
                 executable='person_detector.py',

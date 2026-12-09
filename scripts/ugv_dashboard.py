@@ -1,0 +1,330 @@
+#!/usr/bin/env python3
+"""Front detection camera with live SLAM and robot-following camera overlays."""
+import json
+import math
+import time
+import sys
+import threading
+
+import cv2
+import numpy as np
+import rclpy
+from cv_bridge import CvBridge
+from nav_msgs.msg import OccupancyGrid
+from rclpy.node import Node
+from rclpy.qos import (
+    DurabilityPolicy, QoSProfile, ReliabilityPolicy, qos_profile_sensor_data
+)
+from rclpy.time import Time
+from sensor_msgs.msg import Image, Joy
+from std_msgs.msg import Bool, String
+from tf2_ros import Buffer, TransformListener
+from PyQt5.QtCore import Qt, QTimer
+from PyQt5.QtGui import QImage, QPixmap
+from PyQt5.QtWidgets import QApplication, QLabel
+
+
+class Feeds(Node):
+    def __init__(self):
+        super().__init__('ugv_dashboard')
+        self.front = None
+        self.vision_mode = 'normal'
+        self.previous_circle = False
+        self.manual_mode = None
+        self.boxes = []
+        self.chase = None
+        self.map = None
+        self.bridge = CvBridge()
+        self.tf = Buffer()
+        self.listener = TransformListener(self.tf, self)
+        self.create_subscription(Joy, '/joy', self.on_joy, 10)
+        self.create_subscription(
+            Bool, '/manual_mode',
+            lambda msg: setattr(self, 'manual_mode', msg.data), 10
+        )
+        self.create_subscription(
+            String, '/camera/person_boxes',
+            lambda msg: setattr(self, 'boxes', json.loads(msg.data)), 10
+        )
+
+        self.create_subscription(
+            Image, '/camera/image_raw',
+            lambda msg: setattr(self, 'front', msg),
+            qos_profile_sensor_data
+        )
+        self.create_subscription(
+            Image, '/chase/image_raw',
+            lambda msg: setattr(self, 'chase', msg),
+            qos_profile_sensor_data
+        )
+        map_qos = QoSProfile(
+            depth=1,
+            reliability=ReliabilityPolicy.RELIABLE,
+            durability=DurabilityPolicy.TRANSIENT_LOCAL,
+        )
+        self.create_subscription(
+            OccupancyGrid, '/map',
+            lambda msg: setattr(self, 'map', msg),
+            map_qos
+        )
+
+    def on_joy(self, msg):
+        if len(msg.buttons) < 2:
+            return
+        circle = bool(msg.buttons[1])
+        if circle and not self.previous_circle:
+            modes = ('normal', 'night', 'thermal')
+            index = modes.index(self.vision_mode)
+            self.vision_mode = modes[(index + 1) % 3]
+            self.get_logger().info(
+                f'Vision mode: {self.vision_mode}'
+            )
+        self.previous_circle = circle
+
+
+class Dashboard(QLabel):
+    def __init__(self, feeds):
+        super().__init__()
+        self.feeds = feeds
+        self.setWindowTitle('UGV Mission View')
+        self.resize(1440, 820)
+        self.setMinimumSize(900, 550)
+        self.setAlignment(Qt.AlignCenter)
+        self.setStyleSheet('background: #111820; color: white;')
+        self.setText('Waiting for human detection camera…')
+
+        self.map_view = QLabel('Building SLAM map…', self)
+        self.chase_view = QLabel('Waiting for third-person camera…', self)
+        self.views = [self, self.map_view, self.chase_view]
+        self.mode_notice = QLabel('', self)
+        self.mode_notice.setAlignment(Qt.AlignCenter)
+        self.mode_notice.setStyleSheet(
+            'background: rgba(20, 27, 34, 230); color: white; '
+            'border: 2px solid #aeb8b3; font-size: 18px; '
+            'font-weight: bold;'
+        )
+        self.mode_notice.hide()
+        self.vision_notice = QLabel('', self)
+        self.vision_notice.setAlignment(Qt.AlignCenter)
+        self.vision_notice.setStyleSheet(
+            'background: rgba(16, 22, 29, 235); color: white; '
+            'border: 2px solid #aeb8b3; font-size: 27px; '
+            'font-weight: bold;'
+        )
+        self.vision_notice.hide()
+        self.pixmaps = [None, None, None]
+        for view in (self.map_view, self.chase_view):
+            view.setAlignment(Qt.AlignCenter)
+            view.setStyleSheet(
+                'background: #182027; color: white; '
+                'border: 2px solid #aeb8b3;'
+            )
+
+        self.previous_mode = None
+        self.previous_vision = None
+        self.vision_notice_until = 0.0
+        self.notice_until = 0.0
+        self.last_front = None
+        self.last_chase = None
+        self.timer = QTimer(self)
+        self.timer.timeout.connect(self.refresh)
+        self.timer.start(100)
+        self.layout_views()
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self.layout_views()
+
+    def layout_views(self):
+        margin = 22
+        width = max(250, int(self.width() * 0.27))
+        height = max(180, int(self.height() * 0.29))
+        self.map_view.setGeometry(margin, margin, width, height)
+        self.chase_view.setGeometry(
+            self.width() - width - margin,
+            self.height() - height - margin,
+            width, height
+        )
+        self.mode_notice.setGeometry(
+            self.width() - 270 - margin, margin, 270, 54
+        )
+        self.mode_notice.raise_()
+        self.vision_notice.setGeometry(
+            (self.width() - 390) // 2,
+            (self.height() - 76) // 2,
+            390, 76
+        )
+        for index in range(3):
+            self.display(index)
+
+    def set_frame(self, index, rgb):
+        rgb = np.ascontiguousarray(rgb)
+        height, width = rgb.shape[:2]
+        image = QImage(
+            rgb.data, width, height, rgb.strides[0], QImage.Format_RGB888
+        )
+        self.pixmaps[index] = QPixmap.fromImage(image.copy())
+        self.display(index)
+
+    def display(self, index):
+        pixmap = self.pixmaps[index]
+        if pixmap is not None:
+            view = self.views[index]
+            view.setPixmap(
+                pixmap.scaled(
+                    view.size(), Qt.KeepAspectRatio, Qt.SmoothTransformation
+                )
+            )
+
+    def refresh(self):
+        vision = self.feeds.vision_mode
+        if vision != self.previous_vision:
+            if self.previous_vision is not None:
+                names = {
+                    'normal': 'NORMAL VISION',
+                    'night': 'NIGHT VISION',
+                    'thermal': 'THERMAL VISION',
+                }
+                self.vision_notice.setText(names[vision])
+                self.vision_notice_until = time.monotonic() + 2.0
+                self.vision_notice.show()
+                self.vision_notice.raise_()
+            self.previous_vision = vision
+        if (self.vision_notice.isVisible()
+                and time.monotonic() >= self.vision_notice_until):
+            self.vision_notice.hide()
+        mode = self.feeds.manual_mode
+        if mode is not None and mode != self.previous_mode:
+            if self.previous_mode is not None:
+                self.mode_notice.setText(
+                    'manual mode on' if mode else 'manual mode off'
+                )
+                self.notice_until = time.monotonic() + 2.0
+                self.mode_notice.show()
+                self.mode_notice.raise_()
+            self.previous_mode = mode
+        if (self.mode_notice.isVisible()
+                and time.monotonic() >= self.notice_until):
+            self.mode_notice.hide()
+        for index, msg in ((0, self.feeds.front), (2, self.feeds.chase)):
+            previous = 'last_front' if index == 0 else 'last_chase'
+            if msg is None or msg is getattr(self, previous):
+                continue
+            setattr(self, previous, msg)
+            try:
+                bgr = self.feeds.bridge.imgmsg_to_cv2(
+                    msg, desired_encoding='bgr8'
+                )
+                if index == 0:
+                    bgr = bgr.copy()
+                    if self.feeds.vision_mode == 'night':
+                        gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
+                        bright = cv2.convertScaleAbs(
+                            gray, alpha=1.5, beta=20
+                        )
+                        bgr = cv2.merge(
+                            (bright // 8, bright, bright // 5)
+                        )
+                    elif self.feeds.vision_mode == 'thermal':
+                        gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
+                        bgr = cv2.applyColorMap(
+                            gray, cv2.COLORMAP_INFERNO
+                        )
+                    for x1, y1, x2, y2, confidence in self.feeds.boxes:
+                        cv2.rectangle(bgr, (x1, y1), (x2, y2),
+                                      (0, 255, 0), 2)
+                        cv2.putText(
+                            bgr, f'person {confidence:.2f}',
+                            (x1, max(20, y1 - 8)),
+                            cv2.FONT_HERSHEY_SIMPLEX, 0.6,
+                            (0, 255, 0), 2
+                        )
+                self.set_frame(
+                    index, cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+                )
+            except Exception as exc:
+                self.feeds.get_logger().warning(f'Image decode: {exc}')
+
+        if self.feeds.map is not None:
+            self.draw_map(self.feeds.map)
+
+    def draw_map(self, msg):
+        width, height = msg.info.width, msg.info.height
+        if not width or not height:
+            return
+
+        cells = np.asarray(msg.data, dtype=np.int8).reshape(height, width)
+        bgr = np.empty((height, width, 3), dtype=np.uint8)
+        bgr[:] = (65, 68, 69)                # unexplored
+        bgr[cells == 0] = (211, 219, 211)   # free
+        bgr[cells >= 65] = (32, 36, 39)     # obstacles
+        bgr = np.flipud(bgr).copy()
+
+        try:
+            transform = self.feeds.tf.lookup_transform(
+                msg.header.frame_id or 'map', 'base_link', Time()
+            )
+            position = transform.transform.translation
+            rotation = transform.transform.rotation
+            origin = msg.info.origin
+            origin_rotation = origin.orientation
+            origin_yaw = math.atan2(
+                2 * (origin_rotation.w * origin_rotation.z
+                     + origin_rotation.x * origin_rotation.y),
+                1 - 2 * (origin_rotation.y ** 2
+                         + origin_rotation.z ** 2),
+            )
+            robot_yaw = math.atan2(
+                2 * (rotation.w * rotation.z + rotation.x * rotation.y),
+                1 - 2 * (rotation.y ** 2 + rotation.z ** 2),
+            ) - origin_yaw
+
+            dx = position.x - origin.position.x
+            dy = position.y - origin.position.y
+            x = (math.cos(origin_yaw) * dx
+                 + math.sin(origin_yaw) * dy) / msg.info.resolution
+            y = (-math.sin(origin_yaw) * dx
+                 + math.cos(origin_yaw) * dy) / msg.info.resolution
+            cx, cy = round(x), round(height - 1 - y)
+
+            if 0 <= cx < width and 0 <= cy < height:
+                radius = max(4, round(0.5 / msg.info.resolution))
+                cv2.circle(bgr, (cx, cy), radius, (20, 130, 250), -1)
+                tip = (
+                    round(cx + radius * 2 * math.cos(robot_yaw)),
+                    round(cy - radius * 2 * math.sin(robot_yaw)),
+                )
+                cv2.arrowedLine(
+                    bgr, (cx, cy), tip, (0, 255, 255), 2,
+                    tipLength=0.35
+                )
+        except Exception:
+            pass  # The map can arrive before the robot's map transform.
+
+        self.set_frame(1, cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB))
+
+
+def main():
+    rclpy.init()
+    node = Feeds()
+    threading.Thread(target=rclpy.spin, args=(node,), daemon=True).start()
+    # OpenCV changes Qt's plugin path when cv2 is imported.
+    # Restore the plugin path belonging to PyQt before opening the window.
+    import os
+    from PyQt5.QtCore import QLibraryInfo
+    os.environ['QT_QPA_PLATFORM_PLUGIN_PATH'] = QLibraryInfo.location(
+        QLibraryInfo.PluginsPath
+    )
+    os.environ.pop('QT_QPA_FONTDIR', None)
+    app = QApplication(sys.argv)
+    window = Dashboard(node)
+    window.show()
+    try:
+        return app.exec_()
+    finally:
+        node.destroy_node()
+        rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    sys.exit(main())
