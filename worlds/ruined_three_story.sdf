@@ -26871,5 +26871,35 @@
           </material>
         
 </visual></link></model>
-</world>
+    <model name="soldier_window_standing">
+      <static>true</static>
+      <pose>7.10 -6.75 0 0 0 1.5708</pose>
+      <link name="body">
+        <visual name="soldier_visual">
+          <geometry><mesh>
+            <uri>model://assets/soldiers/meshes/soldier_standing.dae</uri>
+          </mesh></geometry>
+        </visual>
+        <collision name="person_collision">
+          <pose>0 0 0.90 0 0 0</pose>
+          <geometry><cylinder><radius>0.28</radius><length>1.80</length></cylinder></geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="soldier_entrance_static">
+      <static>true</static>
+      <pose>-2.25 -4.40 0 0 0 0</pose>
+      <link name="body">
+        <visual name="soldier_visual">
+          <geometry><mesh>
+            <uri>model://assets/soldiers/meshes/soldier_standing_aim.dae</uri>
+          </mesh></geometry>
+        </visual>
+        <collision name="person_collision">
+          <pose>0 0 0.90 0 0 0</pose>
+          <geometry><cylinder><radius>0.28</radius><length>1.80</length></cylinder></geometry>
+        </collision>
+      </link>
+    </model>
+  </world>
 </sdf>

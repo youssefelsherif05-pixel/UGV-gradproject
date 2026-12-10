@@ -1,0 +1,2 @@
+Kolos Studios, "low poly soldier", CC BY 4.0, https://sketchfab.com/3d-models/low-poly-soldier-daf5de38902e458aa57ff5ba9460ca02
+Converted from the original FBX to standing and static Collada meshes.
