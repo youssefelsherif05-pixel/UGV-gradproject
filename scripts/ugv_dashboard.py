@@ -28,6 +28,8 @@ class Feeds(Node):
     def __init__(self):
         super().__init__('ugv_dashboard')
         self.front = None
+        self.thermal_front = None
+        self.thermal_at = 0.0
         self.vision_mode = 'normal'
         self.previous_circle = False
         self.manual_mode = None
@@ -57,6 +59,10 @@ class Feeds(Node):
             lambda msg: setattr(self, 'chase', msg),
             qos_profile_sensor_data
         )
+        self.create_subscription(
+            Image, '/camera/person_thermal',
+            self.on_thermal_frame, qos_profile_sensor_data
+        )
         map_qos = QoSProfile(
             depth=1,
             reliability=ReliabilityPolicy.RELIABLE,
@@ -67,6 +73,10 @@ class Feeds(Node):
             lambda msg: setattr(self, 'map', msg),
             map_qos
         )
+
+    def on_thermal_frame(self, msg):
+        self.thermal_front = msg
+        self.thermal_at = time.monotonic()
 
     def on_joy(self, msg):
         if len(msg.buttons) < 2:
@@ -206,7 +216,16 @@ class Dashboard(QLabel):
         if (self.mode_notice.isVisible()
                 and time.monotonic() >= self.notice_until):
             self.mode_notice.hide()
-        for index, msg in ((0, self.feeds.front), (2, self.feeds.chase)):
+        thermal_ready = (
+            vision == 'thermal'
+            and self.feeds.thermal_front is not None
+            and time.monotonic() - self.feeds.thermal_at < 1.5
+        )
+        front = (
+            self.feeds.thermal_front if thermal_ready
+            else self.feeds.front
+        )
+        for index, msg in ((0, front), (2, self.feeds.chase)):
             previous = 'last_front' if index == 0 else 'last_chase'
             if msg is None or msg is getattr(self, previous):
                 continue
@@ -225,12 +244,15 @@ class Dashboard(QLabel):
                         bgr = cv2.merge(
                             (bright // 8, bright, bright // 5)
                         )
-                    elif self.feeds.vision_mode == 'thermal':
+                    elif (self.feeds.vision_mode == 'thermal'
+                          and not thermal_ready):
                         gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
                         bgr = cv2.applyColorMap(
                             gray, cv2.COLORMAP_INFERNO
                         )
-                    for x1, y1, x2, y2, confidence in self.feeds.boxes:
+                    for x1, y1, x2, y2, confidence in (
+                        self.feeds.boxes if vision != 'thermal' else []
+                    ):
                         cv2.rectangle(
                             bgr, (x1, y1), (x2, y2), (0, 255, 0), 2
                         )
