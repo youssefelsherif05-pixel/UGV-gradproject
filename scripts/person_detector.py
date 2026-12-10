@@ -92,6 +92,7 @@ class PersonDetector(Node):
             self.image_pub.publish(output)
             self.detected_pub.publish(Bool(data=count > 0))
             self.boxes_pub.publish(String(data=json.dumps(boxes)))
+
         except Exception as exc:
             self.get_logger().error(f'Detection failed: {exc}')
 

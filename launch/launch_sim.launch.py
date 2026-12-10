@@ -73,6 +73,29 @@ def generate_launch_description():
         output="screen",
     )
 
+    # Keep 2D SLAM and Nav2 fed from the central layer of the 3D cloud.
+    cloud_to_scan = Node(
+        package="pointcloud_to_laserscan",
+        executable="pointcloud_to_laserscan_node",
+        name="cloud_to_scan",
+        remappings=[
+            ("cloud_in", "/scan/points"),
+            ("scan", "/scan"),
+        ],
+        parameters=[{
+            "use_sim_time": use_sim_time,
+            "min_height": -1.12,
+            "max_height": -0.55,
+            "angle_min": -3.14159,
+            "angle_max": 3.14159,
+            "angle_increment": 0.0174533,
+            "scan_time": 0.25,
+            "range_min": 0.15,
+            "range_max": 12.0,
+        }],
+        output="screen",
+    )
+
     # Bridge - connects Gazebo transport topics to ROS 2 topics.
     # `[` is Gazebo -> ROS, `]` is ROS -> Gazebo.
     bridge = Node(
@@ -85,7 +108,7 @@ def generate_launch_description():
             "/tf@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V",
             "/joint_states@sensor_msgs/msg/JointState[gz.msgs.Model",
             # SLAM Toolbox and the Nav2 costmaps both feed off /scan.
-            "/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan",
+            "/scan/points@sensor_msgs/msg/PointCloud2[gz.msgs.PointCloudPacked",
             "/camera/image_raw@sensor_msgs/msg/Image[gz.msgs.Image",
             "/camera/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo",
             "/chase/image_raw@sensor_msgs/msg/Image[gz.msgs.Image",
@@ -99,6 +122,7 @@ def generate_launch_description():
         use_sim_time_arg,
         gazebo,
         rsp,
+        cloud_to_scan,
         TimerAction(period=5.0, actions=[spawn_robot]),
         TimerAction(period=7.0, actions=[bridge]),
     ])

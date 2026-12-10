@@ -231,8 +231,9 @@ class Dashboard(QLabel):
                             gray, cv2.COLORMAP_INFERNO
                         )
                     for x1, y1, x2, y2, confidence in self.feeds.boxes:
-                        cv2.rectangle(bgr, (x1, y1), (x2, y2),
-                                      (0, 255, 0), 2)
+                        cv2.rectangle(
+                            bgr, (x1, y1), (x2, y2), (0, 255, 0), 2
+                        )
                         cv2.putText(
                             bgr, f'person {confidence:.2f}',
                             (x1, max(20, y1 - 8)),

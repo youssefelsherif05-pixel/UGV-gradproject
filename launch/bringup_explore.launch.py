@@ -51,6 +51,8 @@ def generate_launch_description():
         'show_gazebo', default_value='false')
     rviz_arg = DeclareLaunchArgument(
         'show_rviz', default_value='false')
+    dashboard_arg = DeclareLaunchArgument(
+        'show_dashboard', default_value='true')
 
     def include(filename, arguments=None):
         return IncludeLaunchDescription(
@@ -101,7 +103,7 @@ def generate_launch_description():
         "| grep -q 'active \\[3\\]'")
 
     return LaunchDescription([
-        world_arg, explorer_arg, gazebo_arg, rviz_arg,
+        world_arg, explorer_arg, gazebo_arg, rviz_arg, dashboard_arg,
         then_start(scan_ready, [slam, map_ready, gazebo_gui], '/scan'),
         then_start(map_ready, [
             nav2, nav_ready, rviz,
@@ -109,6 +111,7 @@ def generate_launch_description():
                 package='articubot_one',
                 executable='ugv_dashboard.py',
                 name='ugv_dashboard',
+                condition=IfCondition(LaunchConfiguration('show_dashboard')),
                 output='screen',
             ),
             Node(
