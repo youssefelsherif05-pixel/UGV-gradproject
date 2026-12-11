@@ -19,12 +19,13 @@ from rclpy.qos import (
     DurabilityPolicy, QoSProfile, ReliabilityPolicy, qos_profile_sensor_data
 )
 from rclpy.time import Time
+from rosgraph_msgs.msg import Clock
 from sensor_msgs.msg import CameraInfo, Image, Joy, LaserScan
 from std_msgs.msg import Bool, String
 from tf2_ros import Buffer, TransformListener
-from PyQt5.QtCore import Qt, QTimer
-from PyQt5.QtGui import QImage, QPixmap
-from PyQt5.QtWidgets import QApplication, QLabel
+from PyQt5.QtCore import QPointF, QRectF, Qt, QTimer
+from PyQt5.QtGui import QColor, QImage, QPainter, QPen, QPixmap
+from PyQt5.QtWidgets import QApplication, QLabel, QWidget
 
 
 NORMAL_SHARPEN = environ.get('UGV_NORMAL_SHARPEN') == '1'
@@ -34,6 +35,12 @@ class Feeds(Node):
     def __init__(self):
         super().__init__('ugv_dashboard')
         self.front = None
+        self.front_sample = (None, 0.0)
+        self.sim_clock_ns = None
+        self.measure_delay = environ.get('UGV_CAMERA_DELAY') == '1'
+        if self.measure_delay:
+            self.create_subscription(
+                Clock, '/clock', self.on_sim_clock, qos_profile_sensor_data)
         self.thermal_front = None
         self.thermal_at = 0.0
         self.vision_mode = 'normal'
@@ -75,7 +82,7 @@ class Feeds(Node):
 
         self.create_subscription(
             Image, '/camera/image_raw',
-            lambda msg: setattr(self, 'front', msg),
+            self.on_front_frame,
             qos_profile_sensor_data
         )
         self.create_subscription(
@@ -112,6 +119,14 @@ class Feeds(Node):
         p = msg.pose.pose.position
         self.odom_xy = (p.x, p.y)
 
+    def on_sim_clock(self, msg):
+        self.sim_clock_ns = msg.clock.sec * 1_000_000_000 + msg.clock.nanosec
+
+    def on_front_frame(self, msg):
+        if self.measure_delay:
+            self.front_sample = (msg, time.monotonic())
+        self.front = msg
+
     def on_thermal_frame(self, msg):
         self.thermal_front = msg
         self.thermal_at = time.monotonic()
@@ -136,6 +151,52 @@ class Feeds(Node):
         self.previous_circle = circle
 
 
+class MapMarker(QWidget):
+    def __init__(self, parent):
+        super().__init__(parent)
+        self.pose = None
+        self.setAttribute(Qt.WA_TransparentForMouseEvents)
+        self.setStyleSheet("background: transparent; border: none;")
+
+    def set_pose(self, pose):
+        if pose != self.pose:
+            self.pose = pose
+            self.update()
+
+    def paintEvent(self, event):
+        pixmap = self.parentWidget().pixmap()
+        if self.pose is None or pixmap is None or pixmap.isNull():
+            return
+
+        x, y, width, height, yaw, radius = self.pose
+        image_w = pixmap.width() / pixmap.devicePixelRatio()
+        image_h = pixmap.height() / pixmap.devicePixelRatio()
+        left = (self.width() - image_w) / 2
+        top = (self.height() - image_h) / 2
+
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.Antialiasing)
+        painter.setClipRect(QRectF(left, top, image_w, image_h))
+        painter.translate(left, top)
+        painter.scale(image_w / width, image_h / height)
+
+        center = QPointF(x + 0.5, y + 0.5)
+        painter.setPen(Qt.NoPen)
+        painter.setBrush(QColor(250, 130, 20))
+        painter.drawEllipse(center, radius, radius)
+
+        angle = -yaw
+        tip = center + QPointF(2 * radius * math.cos(angle),
+                               2 * radius * math.sin(angle))
+        painter.setPen(QPen(QColor(255, 255, 0), 2))
+        painter.drawLine(center, tip)
+        for offset in (-0.55, 0.55):
+            back = QPointF(0.7 * radius * math.cos(angle + offset),
+                           0.7 * radius * math.sin(angle + offset))
+            painter.drawLine(tip, tip - back)
+        painter.end()
+
+
 class Dashboard(QLabel):
     def __init__(self, feeds):
         super().__init__()
@@ -148,6 +209,8 @@ class Dashboard(QLabel):
         self.setText('Waiting for human detection camera…')
 
         self.map_view = QLabel('Building SLAM map…', self)
+        self.map_marker = MapMarker(self.map_view)
+        self.last_map = None
         self.chase_view = QLabel('Waiting for third-person camera…', self)
         self.views = [self, self.map_view, self.chase_view]
         self.mode_notice = QLabel('', self)
@@ -194,9 +257,12 @@ class Dashboard(QLabel):
         self.notice_until = 0.0
         self.last_front = None
         self.last_chase = None
+        self.delay_report_at = 0.0
+        self.delay_samples = []
+        self.age_samples = []
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.refresh)
-        self.timer.start(100)
+        self.timer.start(50)
         self.layout_views()
 
     def resizeEvent(self, event):
@@ -245,6 +311,9 @@ class Dashboard(QLabel):
                     view.size(), Qt.KeepAspectRatio, Qt.SmoothTransformation
                 )
             )
+        if index == 1:
+            self.map_marker.setGeometry(self.map_view.rect())
+            self.map_marker.update()
 
     def demo_station(self):
         # Fixed areas for the two characters in the single-story demo.
@@ -389,6 +458,33 @@ class Dashboard(QLabel):
         self.inspection_notice.show()
         self.inspection_notice.raise_()
 
+    def report_camera_delay(self, msg):
+        received_msg, received_at = self.feeds.front_sample
+        if received_msg is not msg:
+            return
+
+        now = time.monotonic()
+        self.delay_samples.append((now - received_at) * 1000)
+        stamp = msg.header.stamp
+        frame_ns = stamp.sec * 1_000_000_000 + stamp.nanosec
+        clock_ns = self.feeds.sim_clock_ns
+        if frame_ns > 0 and clock_ns is not None and 0 <= clock_ns - frame_ns <= 5_000_000_000:
+            self.age_samples.append((clock_ns - frame_ns) / 1_000_000)
+
+        if now < self.delay_report_at:
+            return
+
+        age = (f'{np.median(self.age_samples):.0f} ms sim'
+               if self.age_samples else 'unavailable')
+        typical = np.median(self.delay_samples)
+        peak = max(self.delay_samples)
+        self.setWindowTitle(
+            f'UGV Mission View | Frame age: {age} | '
+            f'Dashboard: {typical:.0f} ms typical, {peak:.0f} ms max')
+        self.delay_samples.clear()
+        self.age_samples.clear()
+        self.delay_report_at = now + 1.0
+
     def refresh(self):
         if self.feeds.inspection:
             previous_marker = self.marker
@@ -484,6 +580,8 @@ class Dashboard(QLabel):
                 self.set_frame(
                     index, cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
                 )
+                if index == 0 and vision == 'normal' and self.feeds.measure_delay:
+                    self.report_camera_delay(msg)
             except Exception as exc:
                 self.feeds.get_logger().warning(f'Image decode: {exc}')
 
@@ -495,12 +593,14 @@ class Dashboard(QLabel):
         if not width or not height:
             return
 
-        cells = np.asarray(msg.data, dtype=np.int8).reshape(height, width)
-        bgr = np.empty((height, width, 3), dtype=np.uint8)
-        bgr[:] = (65, 68, 69)                # unexplored
-        bgr[cells == 0] = (211, 219, 211)   # free
-        bgr[cells >= 65] = (32, 36, 39)     # obstacles
-        bgr = np.flipud(bgr).copy()
+        if msg is not self.last_map:
+            cells = np.asarray(msg.data, dtype=np.int8).reshape(height, width)
+            rgb = np.empty((height, width, 3), dtype=np.uint8)
+            rgb[:] = (69, 68, 65)               # unexplored
+            rgb[cells == 0] = (211, 219, 211)    # free
+            rgb[cells >= 65] = (39, 36, 32)      # obstacles
+            self.set_frame(1, np.flipud(rgb))
+            self.last_map = msg
 
         try:
             transform = self.feeds.tf.lookup_transform(
@@ -531,19 +631,12 @@ class Dashboard(QLabel):
 
             if 0 <= cx < width and 0 <= cy < height:
                 radius = max(4, round(0.5 / msg.info.resolution))
-                cv2.circle(bgr, (cx, cy), radius, (20, 130, 250), -1)
-                tip = (
-                    round(cx + radius * 2 * math.cos(robot_yaw)),
-                    round(cy - radius * 2 * math.sin(robot_yaw)),
-                )
-                cv2.arrowedLine(
-                    bgr, (cx, cy), tip, (0, 255, 255), 2,
-                    tipLength=0.35
-                )
+                self.map_marker.set_pose((cx, cy, width, height, robot_yaw, radius))
+                return
         except Exception:
             pass  # The map can arrive before the robot's map transform.
 
-        self.set_frame(1, cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB))
+        self.map_marker.set_pose(None)
 
 
 def main():
