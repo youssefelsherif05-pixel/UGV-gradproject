@@ -43,7 +43,7 @@ def generate_launch_description():
     world_arg = DeclareLaunchArgument(
         'world',
         default_value=os.path.join(
-            share, 'worlds', 'medium_test_room.sdf'),
+            share, 'worlds', 'ruined_single_story.sdf'),
     )
     explorer_arg = DeclareLaunchArgument(
         'start_explorer', default_value='true')
