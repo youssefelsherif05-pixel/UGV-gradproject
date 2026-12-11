@@ -579,10 +579,10 @@
           </material>
         </visual>
         <collision name="paved_courtyard_17_collision">
-          <pose>0.000 -12.600 0.015 0 0.00000 0.00000</pose>
+          <pose>0 -12.625 -0.015 0 0 0</pose>
           <geometry>
             <box>
-              <size>18.5 7.3 0.03</size>
+              <size>18.5 7.25 0.03</size>
             </box>
           </geometry>
           <surface>
@@ -594,10 +594,10 @@
           </surface>
         </collision>
         <visual name="paved_courtyard_17_visual">
-          <pose>0.000 -12.600 0.015 0 0.00000 0.00000</pose>
+          <pose>0 -12.625 -0.015 0 0 0</pose>
           <geometry>
             <box>
-              <size>18.5 7.3 0.03</size>
+              <size>18.5 7.25 0.03</size>
             </box>
           </geometry>
           <material>
@@ -1898,11 +1898,30 @@
             </pbr>
           </material>
         </visual>
-        <visual name="facade_98_visual">
-          <pose>0.000 -8.840 0.180 0 0.00000 0.00000</pose>
+        <visual name="facade_98_left_visual">
+          <pose>-6.375 -8.84 0.18 0 0 0</pose>
           <geometry>
             <box>
-              <size>18.5 0.44 0.36</size>
+              <size>5.75 0.44 0.36</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.67 0.65 0.59 1</ambient>
+            <diffuse>0.67 0.65 0.59 1</diffuse>
+            <pbr>
+              <metal>
+                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <roughness>0.88</roughness>
+                <metalness>0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="facade_98_right_visual">
+          <pose>4.125 -8.84 0.18 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>10.25 0.44 0.36</size>
             </box>
           </geometry>
           <material>

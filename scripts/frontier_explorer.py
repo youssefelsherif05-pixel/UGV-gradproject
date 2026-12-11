@@ -2,13 +2,14 @@
 
 from collections import deque
 import math
+import os
 import time
 
 import numpy as np
 import rclpy
 from action_msgs.msg import GoalStatus
 from geometry_msgs.msg import PoseStamped
-from nav2_msgs.action import NavigateToPose
+from nav2_msgs.action import DriveOnHeading, NavigateToPose
 from nav_msgs.msg import OccupancyGrid
 from std_msgs.msg import Bool
 from rclpy.action import ActionClient
@@ -26,7 +27,16 @@ class FrontierExplorer(Node):
         self.info = None
         self.busy = False
         self.done = False
-        self.mode = 'frontier'
+        self.mode = (
+            'entry' if os.environ.get('UGV_AUTO_ENTRY') == '1' else 'frontier'
+        )
+        self.entry_origin = None
+        self.entry_yaw = None
+        self.indoor_mask = None
+        self.entry_waiting = False
+        self.entry_creeping = False
+        self.entry_creep_failed = False
+        self.entry_step_grid = None
         self.quiet_checks = 0
         self.attempts = []       # (world_x, world_y, unknown_cells_at_attempt)
         self.visited = []        # positions the robot actually passed
@@ -40,6 +50,7 @@ class FrontierExplorer(Node):
         self.tf_buffer = Buffer()
         self.tf_listener = TransformListener(self.tf_buffer, self)
         self.nav = ActionClient(self, NavigateToPose, 'navigate_to_pose')
+        self.drive = ActionClient(self, DriveOnHeading, 'drive_on_heading')
         self.map_sub = self.create_subscription(
             OccupancyGrid, '/map', self.map_callback, 10)
         self.create_subscription(
@@ -68,6 +79,13 @@ class FrontierExplorer(Node):
             transform = self.tf_buffer.lookup_transform(
                 'map', 'base_link', rclpy.time.Time())
             p = transform.transform.translation
+            if self.mode == 'entry' and self.entry_origin is None:
+                q = transform.transform.rotation
+                self.entry_origin = (p.x, p.y)
+                self.entry_yaw = math.atan2(
+                    2 * (q.w * q.z + q.x * q.y),
+                    1 - 2 * (q.y * q.y + q.z * q.z),
+                )
             return (p.x, p.y)
         except TransformException:
             return None
@@ -105,11 +123,12 @@ class FrontierExplorer(Node):
         h, w = safe.shape
         distances = np.full((h, w), -1, dtype=np.int32)
         rx, ry = self.cell(robot)
-        if not (0 <= rx < w and 0 <= ry < h):
+        in_map = 0 <= rx < w and 0 <= ry < h
+        if not in_map and self.mode != 'entry':
             return distances
 
-        # Mapping noise can mark the cell under the robot as unsafe.
-        if not safe[ry, rx]:
+        # The LiDAR can be inside the map before the robot center is.
+        if not in_map or not safe[ry, rx]:
             ys, xs = np.nonzero(safe)
             if not len(xs):
                 return distances
@@ -133,7 +152,11 @@ class FrontierExplorer(Node):
 
     def frontier_groups(self):
         free = (self.grid >= 0) & (self.grid <= 20)
-        unknown = np.pad(self.grid == -1, 1, constant_values=False)
+        unknown_cells = self.grid == -1
+        if self.indoor_mask is not None:
+            free &= self.indoor_mask
+            unknown_cells &= self.indoor_mask
+        unknown = np.pad(unknown_cells, 1, constant_values=False)
         h, w = free.shape
         edge = np.zeros_like(free)
         for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1),
@@ -235,6 +258,44 @@ class FrontierExplorer(Node):
 
         return min(options, default=(None, None))[1]
 
+    def entry_coordinates(self, x, y):
+        """Use the starting pose to express positions relative to the approach."""
+        dx, dy = x - self.entry_origin[0], y - self.entry_origin[1]
+        c, s = math.cos(self.entry_yaw), math.sin(self.entry_yaw)
+        return dx * c + dy * s, -dx * s + dy * c
+
+    def entry_grid(self):
+        h, w = self.grid.shape
+        origin = self.info.origin.position
+        step = self.info.resolution
+        xs = origin.x + (np.arange(w) + 0.5) * step
+        ys = origin.y + (np.arange(h) + 0.5) * step
+        return self.entry_coordinates(xs[None, :], ys[:, None])
+
+    def creep_toward_facade(self, robot):
+        if self.entry_creep_failed or self.grid is self.entry_step_grid:
+            return
+        depth, _ = self.entry_coordinates(*robot)
+        distance = min(0.4, 3.05 - depth)
+        if distance < 0.05 or not self.drive.server_is_ready():
+            if not self.entry_waiting:
+                self.get_logger().warn(
+                    'ENTRY: reached forward scan limit or DriveOnHeading is unavailable')
+                self.entry_waiting = True
+            return
+
+        goal = DriveOnHeading.Goal()
+        goal.target.x = distance
+        goal.speed = 0.12
+        goal.time_allowance.sec = 10
+        self.entry_step_grid = self.grid
+        self.entry_creeping = True
+        self.busy = True
+        self.cancel_requested = False
+        self.goal_handle = None
+        self.get_logger().info(f'ENTRY: driving straight ahead {distance:.2f} m')
+        self.drive.send_goal_async(goal).add_done_callback(self.goal_response)
+
     def tick(self):
         if self.paused or self.done or self.grid is None:
             return
@@ -247,6 +308,8 @@ class FrontierExplorer(Node):
             self.visited.append(robot)
 
         if self.busy:
+            if self.entry_creeping:
+                return
             distance = math.dist(robot, self.target)
             if distance < self.best_distance - 0.10:
                 self.best_distance = distance
@@ -267,8 +330,33 @@ class FrontierExplorer(Node):
         safe = free & ~self.inflate(
             occupied,
             max(1, math.ceil(clearance / self.info.resolution)))
+        if self.mode == 'entry':
+            depth, sideways = self.entry_coordinates(*robot)
+            if depth < 2.95 or abs(sideways) > 0.70:
+                if abs(sideways) <= 0.70:
+                    self.creep_toward_facade(robot)
+                elif not self.entry_waiting:
+                    self.get_logger().warn('ENTRY: robot is outside the doorway corridor')
+                    self.entry_waiting = True
+                return
+
+            self.mode = 'frontier'
+            self.attempts.clear()
+            self.visited.clear()
+            self.get_logger().info(
+                'ENTRY complete: starting indoor frontier exploration')
+
+        if self.entry_origin is not None:
+            forward, sideways = self.entry_grid()
+            self.indoor_mask = ((forward >= 2.40) & (forward <= 19.8)
+                                & (np.abs(sideways + 2.25) <= 8.8))
+            safe &= self.indoor_mask
+
         distances = self.reachable(safe, robot)
-        unknown_count = int(np.count_nonzero(self.grid == -1))
+        unknown = self.grid == -1
+        if self.indoor_mask is not None:
+            unknown &= self.indoor_mask
+        unknown_count = int(np.count_nonzero(unknown))
 
         if self.mode == 'coverage':
             if (self.coverage_start_unknown is not None
@@ -327,6 +415,7 @@ class FrontierExplorer(Node):
             self.goal_handle = future.result()
             if not self.goal_handle.accepted:
                 self.get_logger().warn('Goal rejected')
+                self.finish_entry_creep(False)
                 self.busy = False
                 self.goal_handle = None
                 return
@@ -337,19 +426,30 @@ class FrontierExplorer(Node):
                 self.goal_result)
         except Exception as exc:
             self.get_logger().error(f'Goal response error: {exc}')
+            self.finish_entry_creep(False)
             self.busy = False
             self.goal_handle = None
 
+    def finish_entry_creep(self, succeeded):
+        if self.entry_creeping:
+            self.entry_creeping = False
+            if not succeeded and not self.paused and not self.cancel_requested:
+                self.entry_creep_failed = True
+                self.get_logger().warn('ENTRY: forward scan stopped; no automatic retry')
+
     def goal_result(self, future):
+        succeeded = False
         try:
             status = future.result().status
-            if status == GoalStatus.STATUS_SUCCEEDED:
+            succeeded = status == GoalStatus.STATUS_SUCCEEDED
+            if succeeded:
                 self.get_logger().info('Goal reached')
             else:
                 self.get_logger().warn(f'Goal ended with status {status}')
         except Exception as exc:
             self.get_logger().error(f'Goal result error: {exc}')
         finally:
+            self.finish_entry_creep(succeeded)
             self.busy = False
             self.goal_handle = None
 

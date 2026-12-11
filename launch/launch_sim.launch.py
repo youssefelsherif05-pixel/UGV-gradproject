@@ -4,6 +4,7 @@ from pathlib import Path
 from ament_index_python.packages import get_package_share_directory
 
 from launch import LaunchDescription
+from launch.actions import OpaqueFunction
 from launch.actions import (
     DeclareLaunchArgument,
     ExecuteProcess,
@@ -70,16 +71,19 @@ def generate_launch_description():
     )
 
     # Spawn robot
-    spawn_robot = Node(
-        package="ros_gz_sim",
-        executable="create",
-        arguments=[
-            "-topic", "robot_description",
-            "-name", "articubot",
-            "-x", "0", "-y", "-14", "-z", "0.15", "-Y", "1.5708",
-        ],
-        output="screen",
-    )
+    def spawn_robot(context):
+        single_story = Path(world.perform(context)).name == "ruined_single_story.sdf"
+        x, y = ("-2.25", "-11.0") if single_story else ("0", "-14")
+        return [Node(
+            package="ros_gz_sim",
+            executable="create",
+            arguments=[
+                "-topic", "robot_description",
+                "-name", "articubot",
+                "-x", x, "-y", y, "-z", "0.15", "-Y", "1.5708",
+            ],
+            output="screen",
+        )]
 
     # Keep 2D SLAM and Nav2 fed from the central layer of the 3D cloud.
     cloud_to_scan = Node(
@@ -131,6 +135,6 @@ def generate_launch_description():
         gazebo,
         rsp,
         cloud_to_scan,
-        TimerAction(period=5.0, actions=[spawn_robot]),
+        TimerAction(period=5.0, actions=[OpaqueFunction(function=spawn_robot)]),
         TimerAction(period=7.0, actions=[bridge]),
     ])
