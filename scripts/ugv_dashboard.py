@@ -19,7 +19,7 @@ from rclpy.qos import (
     DurabilityPolicy, QoSProfile, ReliabilityPolicy, qos_profile_sensor_data
 )
 from rclpy.time import Time
-from sensor_msgs.msg import Image, Joy, LaserScan
+from sensor_msgs.msg import CameraInfo, Image, Joy, LaserScan
 from std_msgs.msg import Bool, String
 from tf2_ros import Buffer, TransformListener
 from PyQt5.QtCore import Qt, QTimer
@@ -44,6 +44,12 @@ class Feeds(Node):
         self.detection = (0.0, [])
         self.scan = (0.0, None)
         self.odom_xy = None
+        self.photo_demo = environ.get('UGV_PHOTO_DEMO') == '1'
+        self.photo_camera_info = None
+        if self.photo_demo:
+            self.create_subscription(
+                CameraInfo, '/camera/camera_info', self.on_photo_camera,
+                qos_profile_sensor_data)
         self.manual_mode = None
         self.boxes = []
         self.chase = None
@@ -95,6 +101,9 @@ class Feeds(Node):
     def on_boxes(self, msg):
         self.boxes = json.loads(msg.data)
         self.detection = (time.monotonic(), self.boxes)
+
+    def on_photo_camera(self, msg):
+        self.photo_camera_info = msg
 
     def on_scan(self, msg):
         self.scan = (time.monotonic(), msg)
@@ -165,6 +174,9 @@ class Dashboard(QLabel):
         )
         self.inspection_notice.hide()
         self.pending_station = None
+        self.photo_warning = False
+        self.photo_marked = False
+        self.photo_polygon = None
         self.acknowledged_stations = set()
         self.marker = None
         self.result_until = 0.0
@@ -281,6 +293,38 @@ class Dashboard(QLabel):
         best = max(boxes, key=overlap, default=None)
         return best if best is not None and overlap(best) >= 0.25 else None
 
+    def project_photo(self):
+        info = self.feeds.photo_camera_info
+        if info is None or info.k[0] <= 0 or info.k[4] <= 0:
+            return None
+
+        try:
+            transform = self.feeds.tf.lookup_transform(
+                'camera_optical_frame', 'odom', Time()).transform
+        except Exception:
+            return None
+
+        # Project the four fixed board corners, independent of photo content.
+        corners = np.array([
+            [-1.45, 8.59, 2.665], [1.45, 8.59, 2.665],
+            [1.45, 8.59, 0.0], [-1.45, 8.59, 0.0],
+        ])
+        q = transform.rotation
+        axis = np.array([q.x, q.y, q.z])
+        cross = 2.0 * np.cross(axis, corners)
+        points = corners + q.w * cross + np.cross(axis, cross)
+        t = transform.translation
+        points += [t.x, t.y, t.z]
+        if np.any(points[:, 2] <= 0.05):
+            return None
+
+        pixels = points[:, :2] / points[:, 2, None]
+        pixels = pixels * [info.k[0], info.k[4]] + [info.k[2], info.k[5]]
+        center = pixels.mean(axis=0)
+        if not (0 <= center[0] < info.width and 0 <= center[1] < info.height):
+            return None
+        return np.rint(np.clip(pixels, -10000, 10000)).astype(np.int32)
+
     def update_inspection(self):
         now = time.monotonic()
         stamp, boxes = self.feeds.detection
@@ -296,6 +340,10 @@ class Dashboard(QLabel):
         while self.feeds.button_edges:
             button = self.feeds.button_edges.popleft()
             if self.pending_station is None:
+                if button == 'square' and self.photo_warning:
+                    self.photo_warning = False
+                    self.photo_marked = True
+                    self.last_front = None
                 continue
             station, box = self.pending_station
             self.acknowledged_stations.add(station)
@@ -318,10 +366,21 @@ class Dashboard(QLabel):
             if centered and self.front_clearance(now) <= 3.90:
                 self.pending_station = (station, max(centered, key=lambda b: b[4]))
 
+        if self.feeds.photo_demo:
+            self.photo_polygon = self.project_photo()
+            xy = self.feeds.odom_xy
+            if (not self.photo_marked and self.photo_polygon is not None
+                    and xy is not None and math.dist(xy, (0.0, 8.59)) <= 3.90):
+                self.photo_warning = True
+
         self.feeds.hold_pub.publish(Bool(data=self.pending_station is not None))
         if self.pending_station is not None:
             self.inspection_notice.setText(
                 'Enemy spotted, permission to attack?\nSquare: confirm    X: dismiss')
+        elif self.photo_warning:
+            self.inspection_notice.setText(
+                '<span style="color:#ff4141">warning TAG identified , eliminate threat</span>'
+            )
         elif now < self.result_until:
             self.inspection_notice.setText('Target neutralized')
         else:
@@ -414,6 +473,10 @@ class Dashboard(QLabel):
                             cv2.FONT_HERSHEY_SIMPLEX, 0.6,
                             (0, 255, 0), 2
                         )
+                if index == 0 and self.photo_marked and self.photo_polygon is not None:
+                    tinted = bgr.copy()
+                    cv2.fillConvexPoly(tinted, self.photo_polygon, (0, 0, 255))
+                    bgr = cv2.addWeighted(bgr, 0.62, tinted, 0.38, 0)
                 if index == 0 and self.marker is not None:
                     x1, y1, x2, y2, _ = self.marker
                     cv2.circle(bgr, (int((x1 + x2) / 2), int(y1 + 0.40 * (y2 - y1))),
