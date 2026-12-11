@@ -24,8 +24,8 @@
         <camera>
           <horizontal_fov>1.047</horizontal_fov>
           <image>
-            <width>480</width>
-            <height>270</height>
+            <width>640</width>
+            <height>360</height>
             <format>R8G8B8</format>
           </image>
           <clip><near>0.1</near><far>60</far></clip>

@@ -57,7 +57,15 @@ def generate_launch_description():
     # Gazebo Sim, server-only, wrapped in xvfb-run so the sensor plugins still have
     # an X display to render against inside a headless container.
     gazebo = ExecuteProcess(
-        cmd=["xvfb-run", "-a", "ign", "gazebo", "-r", "-v", "4", "-s", world],
+        cmd=(
+            ["env", "-u", "WAYLAND_DISPLAY",
+             "-u", "__NV_PRIME_RENDER_OFFLOAD",
+             "-u", "__GLX_VENDOR_LIBRARY_NAME",
+             "-u", "LIBGL_ALWAYS_SOFTWARE",
+             "ign", "gazebo", "-r", "-v", "4", "-s", world]
+            if os.environ.get("UGV_USE_DESKTOP_GL") == "1"
+            else ["xvfb-run", "-a", "ign", "gazebo", "-r", "-v", "4", "-s", world]
+        ),
         output="screen",
     )
 
