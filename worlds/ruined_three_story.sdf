@@ -944,7 +944,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -978,7 +978,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -1012,7 +1012,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -1046,7 +1046,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -1321,7 +1321,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-2x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -1355,7 +1355,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-2x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -1389,7 +1389,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-5x3-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -1423,7 +1423,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -1457,7 +1457,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -1491,7 +1491,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -1525,7 +1525,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -1800,7 +1800,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -1834,7 +1834,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -1868,7 +1868,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -1902,7 +1902,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -2215,7 +2215,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -2249,7 +2249,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -2283,7 +2283,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -2317,7 +2317,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -2592,7 +2592,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -2626,7 +2626,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -2660,7 +2660,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -2694,7 +2694,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -2969,7 +2969,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -3003,7 +3003,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -3037,7 +3037,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -3071,7 +3071,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -3346,7 +3346,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -3380,7 +3380,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -3414,7 +3414,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -3448,7 +3448,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -3761,7 +3761,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -3795,7 +3795,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -3829,7 +3829,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -3863,7 +3863,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -4138,7 +4138,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -4172,7 +4172,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -4206,7 +4206,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -4240,7 +4240,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -4515,7 +4515,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -4549,7 +4549,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -4583,7 +4583,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -4617,7 +4617,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -4892,7 +4892,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -4926,7 +4926,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -4960,7 +4960,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -4994,7 +4994,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -5307,7 +5307,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -5341,7 +5341,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -5375,7 +5375,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -5409,7 +5409,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -5684,7 +5684,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -5718,7 +5718,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -5752,7 +5752,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -5786,7 +5786,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -6061,7 +6061,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -6095,7 +6095,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -6129,7 +6129,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -6163,7 +6163,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -6438,7 +6438,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -6472,7 +6472,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -6506,7 +6506,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -6540,7 +6540,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -6853,7 +6853,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -6887,7 +6887,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -6921,7 +6921,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -6955,7 +6955,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -7230,7 +7230,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -7264,7 +7264,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -7298,7 +7298,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -7332,7 +7332,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -7607,7 +7607,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -7641,7 +7641,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -7675,7 +7675,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -7709,7 +7709,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -7984,7 +7984,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -8018,7 +8018,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -8052,7 +8052,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -8086,7 +8086,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -8399,7 +8399,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -8433,7 +8433,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -8467,7 +8467,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -8501,7 +8501,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -8776,7 +8776,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -8810,7 +8810,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -8844,7 +8844,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -8878,7 +8878,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -9153,7 +9153,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -9187,7 +9187,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -9221,7 +9221,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -9255,7 +9255,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -9530,7 +9530,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -9564,7 +9564,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -9598,7 +9598,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -9632,7 +9632,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -9945,7 +9945,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -9979,7 +9979,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -10013,7 +10013,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -10047,7 +10047,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -10322,7 +10322,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -10356,7 +10356,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -10390,7 +10390,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -10424,7 +10424,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -10699,7 +10699,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -10733,7 +10733,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -10767,7 +10767,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -10801,7 +10801,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -11076,7 +11076,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -11110,7 +11110,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -11144,7 +11144,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -11178,7 +11178,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -11491,7 +11491,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -11525,7 +11525,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -11559,7 +11559,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -11593,7 +11593,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -11868,7 +11868,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -11902,7 +11902,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -11936,7 +11936,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -11970,7 +11970,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -12245,7 +12245,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -12279,7 +12279,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -12313,7 +12313,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -12347,7 +12347,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -12622,7 +12622,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -12656,7 +12656,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -12690,7 +12690,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -12724,7 +12724,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -13037,7 +13037,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -13071,7 +13071,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -13105,7 +13105,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -13139,7 +13139,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -13414,7 +13414,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -13448,7 +13448,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -13482,7 +13482,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -13516,7 +13516,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -13791,7 +13791,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -13825,7 +13825,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -13859,7 +13859,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -13893,7 +13893,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -14168,7 +14168,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -14202,7 +14202,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -14236,7 +14236,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -14270,7 +14270,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -14583,7 +14583,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -14617,7 +14617,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -14651,7 +14651,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -14685,7 +14685,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -14960,7 +14960,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -14994,7 +14994,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -15028,7 +15028,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -15062,7 +15062,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -15337,7 +15337,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -15371,7 +15371,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -15405,7 +15405,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -15439,7 +15439,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -15714,7 +15714,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -15748,7 +15748,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -15782,7 +15782,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -15816,7 +15816,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -16129,7 +16129,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -16163,7 +16163,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -16197,7 +16197,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -16231,7 +16231,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -16506,7 +16506,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -16540,7 +16540,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -16574,7 +16574,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -16608,7 +16608,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -16883,7 +16883,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -16917,7 +16917,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -16951,7 +16951,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -16985,7 +16985,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -17260,7 +17260,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -17294,7 +17294,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -17328,7 +17328,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -17362,7 +17362,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -17675,7 +17675,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -17709,7 +17709,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -17743,7 +17743,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -17777,7 +17777,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -18052,7 +18052,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -18086,7 +18086,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -18120,7 +18120,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -18154,7 +18154,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -18429,7 +18429,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -18463,7 +18463,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -18497,7 +18497,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -18531,7 +18531,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -18806,7 +18806,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -18840,7 +18840,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x10-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -18874,7 +18874,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x2-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -18908,7 +18908,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-3x3-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -19403,7 +19403,7 @@
             <diffuse>0.67 0.65 0.59 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-36x2-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -19422,7 +19422,7 @@
             <diffuse>0.67 0.65 0.59 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-36x2-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -19441,7 +19441,7 @@
             <diffuse>0.67 0.65 0.59 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-36x2-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -19460,7 +19460,7 @@
             <diffuse>0.67 0.65 0.59 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-36x2-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -20396,7 +20396,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-11x5-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -20451,7 +20451,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-5x2-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -20506,7 +20506,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-11x5-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -20561,7 +20561,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-5x2-1.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -21826,7 +21826,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-11x5-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -21881,7 +21881,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-5x2-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -21936,7 +21936,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-11x5-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -21991,7 +21991,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-5x2-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -23256,7 +23256,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-11x5-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -23311,7 +23311,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-5x2-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -23366,7 +23366,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-11x5-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -23421,7 +23421,7 @@
             <diffuse>0.79 0.73 0.63 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_plaster.jpg</albedo_map>
+                <albedo_map>textures/plaster_panels/wall-5x2-0.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
