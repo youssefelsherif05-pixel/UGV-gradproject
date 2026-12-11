@@ -25,7 +25,9 @@ class PS5Control(Node):
         self.last_nav_time = 0.0
         self.cancel_confirmed = True
         self.cancel_pending = False
+        self.inspection_hold = False
 
+        self.create_subscription(Bool, '/mission_view/hold', self.on_hold, 1)
         self.create_subscription(Joy, '/joy', self.on_joy, 10)
         self.create_subscription(Twist, '/cmd_vel_nav', self.on_nav, 10)
         self.command_pub = self.create_publisher(Twist, '/cmd_vel', 10)
@@ -60,6 +62,13 @@ class PS5Control(Node):
         self.last_joy = msg
         self.last_joy_time = time.monotonic()
 
+    def on_hold(self, msg):
+        if self.inspection_hold == msg.data:
+            return
+        self.inspection_hold = msg.data
+        self.last_nav = None
+        self.command_pub.publish(Twist())
+
     def on_nav(self, msg):
         self.last_nav = msg
         self.last_nav_time = time.monotonic()
@@ -88,6 +97,10 @@ class PS5Control(Node):
 
         command = Twist()
         now = time.monotonic()
+
+        if self.inspection_hold:
+            self.command_pub.publish(command)
+            return
 
         if self.manual:
             if self.last_joy is not None and now - self.last_joy_time < 0.5:

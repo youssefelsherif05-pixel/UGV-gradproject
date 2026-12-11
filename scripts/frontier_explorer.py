@@ -43,6 +43,7 @@ class FrontierExplorer(Node):
         self.coverage_start_unknown = None
         self.goal_handle = None
         self.paused = False
+        self.inspection_hold = False
         self.cancel_requested = False
         self.best_distance = float('inf')
         self.last_progress = time.monotonic()
@@ -55,6 +56,7 @@ class FrontierExplorer(Node):
             OccupancyGrid, '/map', self.map_callback, 10)
         self.create_subscription(
             Bool, '/manual_mode', self.on_manual_mode, 10)
+        self.create_subscription(Bool, '/mission_view/hold', self.on_inspection_hold, 1)
         self.timer = self.create_timer(2.0, self.tick)
 
     def on_manual_mode(self, msg):
@@ -68,6 +70,16 @@ class FrontierExplorer(Node):
                 self.goal_handle.cancel_goal_async()
         else:
             self.get_logger().info('Exploration resumed')
+
+    def on_inspection_hold(self, msg):
+        if msg.data == self.inspection_hold:
+            return
+        self.inspection_hold = msg.data
+        if msg.data and self.goal_handle is not None and not self.cancel_requested:
+            self.cancel_requested = True
+            if self.attempts and not self.entry_creeping:
+                self.attempts.pop()
+            self.goal_handle.cancel_goal_async()
 
     def map_callback(self, msg):
         self.grid = np.asarray(msg.data, dtype=np.int16).reshape(
@@ -297,7 +309,7 @@ class FrontierExplorer(Node):
         self.drive.send_goal_async(goal).add_done_callback(self.goal_response)
 
     def tick(self):
-        if self.paused or self.done or self.grid is None:
+        if self.paused or self.inspection_hold or self.done or self.grid is None:
             return
 
         robot = self.robot_xy()
@@ -419,7 +431,9 @@ class FrontierExplorer(Node):
                 self.busy = False
                 self.goal_handle = None
                 return
-            if self.paused and not self.cancel_requested:
+            if (self.paused or self.inspection_hold) and not self.cancel_requested:
+                if self.inspection_hold and self.attempts and not self.entry_creeping:
+                    self.attempts.pop()
                 self.cancel_requested = True
                 self.goal_handle.cancel_goal_async()
             self.goal_handle.get_result_async().add_done_callback(

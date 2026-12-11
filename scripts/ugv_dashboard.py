@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Front detection camera with live SLAM and robot-following camera overlays."""
+from collections import deque
 import json
 import math
 import time
@@ -12,13 +13,13 @@ import cv2
 import numpy as np
 import rclpy
 from cv_bridge import CvBridge
-from nav_msgs.msg import OccupancyGrid
+from nav_msgs.msg import OccupancyGrid, Odometry
 from rclpy.node import Node
 from rclpy.qos import (
     DurabilityPolicy, QoSProfile, ReliabilityPolicy, qos_profile_sensor_data
 )
 from rclpy.time import Time
-from sensor_msgs.msg import Image, Joy
+from sensor_msgs.msg import Image, Joy, LaserScan
 from std_msgs.msg import Bool, String
 from tf2_ros import Buffer, TransformListener
 from PyQt5.QtCore import Qt, QTimer
@@ -37,6 +38,12 @@ class Feeds(Node):
         self.thermal_at = 0.0
         self.vision_mode = 'normal'
         self.previous_circle = False
+        self.inspection = environ.get('UGV_HUD_DEMO') == '1'
+        self.button_edges = deque()
+        self.previous_inspection_buttons = (False, False)
+        self.detection = (0.0, [])
+        self.scan = (0.0, None)
+        self.odom_xy = None
         self.manual_mode = None
         self.boxes = []
         self.chase = None
@@ -51,8 +58,14 @@ class Feeds(Node):
         )
         self.create_subscription(
             String, '/camera/person_boxes',
-            lambda msg: setattr(self, 'boxes', json.loads(msg.data)), 10
+            self.on_boxes, 10
         )
+        if self.inspection:
+            self.hold_pub = self.create_publisher(Bool, '/mission_view/hold', 1)
+            self.create_subscription(
+                LaserScan, '/scan', self.on_scan, qos_profile_sensor_data)
+            self.create_subscription(
+                Odometry, '/odom', self.on_odom, qos_profile_sensor_data)
 
         self.create_subscription(
             Image, '/camera/image_raw',
@@ -79,6 +92,17 @@ class Feeds(Node):
             map_qos
         )
 
+    def on_boxes(self, msg):
+        self.boxes = json.loads(msg.data)
+        self.detection = (time.monotonic(), self.boxes)
+
+    def on_scan(self, msg):
+        self.scan = (time.monotonic(), msg)
+
+    def on_odom(self, msg):
+        p = msg.pose.pose.position
+        self.odom_xy = (p.x, p.y)
+
     def on_thermal_frame(self, msg):
         self.thermal_front = msg
         self.thermal_at = time.monotonic()
@@ -86,6 +110,12 @@ class Feeds(Node):
     def on_joy(self, msg):
         if len(msg.buttons) < 2:
             return
+        if self.inspection and len(msg.buttons) >= 4:
+            buttons = (bool(msg.buttons[3]), bool(msg.buttons[0]))
+            for index, name in enumerate(('square', 'x')):
+                if buttons[index] and not self.previous_inspection_buttons[index]:
+                    self.button_edges.append(name)
+            self.previous_inspection_buttons = buttons
         circle = bool(msg.buttons[1])
         if circle and not self.previous_circle:
             modes = ('normal', 'night', 'thermal')
@@ -127,6 +157,17 @@ class Dashboard(QLabel):
             'font-weight: bold;'
         )
         self.vision_notice.hide()
+        self.inspection_notice = QLabel('', self)
+        self.inspection_notice.setAlignment(Qt.AlignCenter)
+        self.inspection_notice.setStyleSheet(
+            'background: #141c24; color: white; border: 2px solid #aeb8b3; '
+            'font-size: 22px; font-weight: bold;'
+        )
+        self.inspection_notice.hide()
+        self.pending_station = None
+        self.acknowledged_stations = set()
+        self.marker = None
+        self.result_until = 0.0
         self.pixmaps = [None, None, None]
         for view in (self.map_view, self.chase_view):
             view.setAlignment(Qt.AlignCenter)
@@ -169,6 +210,8 @@ class Dashboard(QLabel):
             (self.height() - 76) // 2,
             390, 76
         )
+        self.inspection_notice.setGeometry(
+            (self.width() - 450) // 2, (self.height() - 100) // 2, 450, 100)
         for index in range(3):
             self.display(index)
 
@@ -191,7 +234,108 @@ class Dashboard(QLabel):
                 )
             )
 
+    def demo_station(self):
+        # Fixed areas for the two characters in the single-story demo.
+        if self.feeds.odom_xy is None:
+            return None
+        x, y = self.feeds.odom_xy
+        if 2.2 < x < 8.7 and -8.35 < y < -5.15:
+            return 'window_station'
+        if -3.85 < x < -0.65 and -3.60 < y < 2.90:
+            return 'middle_station'
+        return None
+
+    def front_clearance(self, now):
+        stamp, scan = self.feeds.scan
+        if scan is None or now - stamp > 1.0:
+            return math.inf
+        try:
+            t = self.feeds.tf.lookup_transform(
+                'base_link', scan.header.frame_id, Time()).transform
+        except Exception:
+            return math.inf
+        q = t.rotation
+        yaw = math.atan2(
+            2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y * q.y + q.z * q.z))
+        nearest = math.inf
+        for index, distance in enumerate(scan.ranges):
+            if not math.isfinite(distance) or not scan.range_min <= distance <= scan.range_max:
+                continue
+            angle = scan.angle_min + index * scan.angle_increment + yaw
+            x = t.translation.x + distance * math.cos(angle)
+            y = t.translation.y + distance * math.sin(angle)
+            if x > 0.40 and abs(y) <= 0.45:
+                nearest = min(nearest, max(0.0, x - 0.55))
+        return nearest
+
+    @staticmethod
+    def overlapping_box(previous, boxes):
+        def overlap(box):
+            left, top = max(previous[0], box[0]), max(previous[1], box[1])
+            right, bottom = min(previous[2], box[2]), min(previous[3], box[3])
+            area = max(0, right - left) * max(0, bottom - top)
+            a = (previous[2] - previous[0]) * (previous[3] - previous[1])
+            b = (box[2] - box[0]) * (box[3] - box[1])
+            return area / max(1, a + b - area)
+
+        best = max(boxes, key=overlap, default=None)
+        return best if best is not None and overlap(best) >= 0.25 else None
+
+    def update_inspection(self):
+        now = time.monotonic()
+        stamp, boxes = self.feeds.detection
+        boxes = boxes if now - stamp < 0.85 else []
+
+        if self.marker is not None:
+            self.marker = self.overlapping_box(self.marker, boxes)
+        if self.pending_station is not None:
+            station, previous = self.pending_station
+            observed = self.overlapping_box(previous, boxes)
+            self.pending_station = (station, observed) if observed is not None else None
+
+        while self.feeds.button_edges:
+            button = self.feeds.button_edges.popleft()
+            if self.pending_station is None:
+                continue
+            station, box = self.pending_station
+            self.acknowledged_stations.add(station)
+            self.pending_station = None
+            if button == 'square':
+                self.marker = box
+                self.result_until = now + 2.0
+            else:
+                self.marker = None
+                self.result_until = 0.0
+
+        station = self.demo_station()
+        front = self.feeds.front
+        if (self.pending_station is None and now >= self.result_until and station
+                and station not in self.acknowledged_stations and front is not None):
+            centered = [
+                b for b in boxes
+                if abs((b[0] + b[2]) / 2 - front.width / 2) < front.width * 0.18
+            ]
+            if centered and self.front_clearance(now) <= 3.90:
+                self.pending_station = (station, max(centered, key=lambda b: b[4]))
+
+        self.feeds.hold_pub.publish(Bool(data=self.pending_station is not None))
+        if self.pending_station is not None:
+            self.inspection_notice.setText(
+                'Enemy spotted, permission to attack?\nSquare: confirm    X: dismiss')
+        elif now < self.result_until:
+            self.inspection_notice.setText('Target neutralized')
+        else:
+            self.inspection_notice.hide()
+            return
+        self.inspection_notice.show()
+        self.inspection_notice.raise_()
+
     def refresh(self):
+        if self.feeds.inspection:
+            previous_marker = self.marker
+            self.update_inspection()
+            if self.marker != previous_marker:
+                self.last_front = None
         vision = self.feeds.vision_mode
         if vision != self.previous_vision:
             if self.previous_vision is not None:
@@ -270,6 +414,10 @@ class Dashboard(QLabel):
                             cv2.FONT_HERSHEY_SIMPLEX, 0.6,
                             (0, 255, 0), 2
                         )
+                if index == 0 and self.marker is not None:
+                    x1, y1, x2, y2, _ = self.marker
+                    cv2.circle(bgr, (int((x1 + x2) / 2), int(y1 + 0.40 * (y2 - y1))),
+                               6, (0, 0, 255), -1)
                 self.set_frame(
                     index, cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
                 )
