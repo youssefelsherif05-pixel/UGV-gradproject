@@ -27,6 +27,7 @@
       <background>0.58 0.59 0.56 1</background>
       <shadows>true</shadows>
       <sky />
+      <grid>false</grid>
     </scene>
     <gravity>0 0 -9.8</gravity>
     <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
@@ -639,7 +640,7 @@
             <diffuse>0.54 0.53 0.49 1</diffuse>
             <pbr>
               <metal>
-                <albedo_map>textures/damaged_concrete_floor.jpg</albedo_map>
+                <albedo_map>textures/indoor_concrete_tiled.jpg</albedo_map>
                 <roughness>0.88</roughness>
                 <metalness>0</metalness>
               </metal>
@@ -793,6 +794,7 @@
             <ambient>0.13 0.18 0.19 1</ambient>
             <diffuse>0.13 0.18 0.19 1</diffuse>
           </material>
+          <transparency>0.75</transparency>
         </visual>
         <visual name="facade_48_visual">
           <pose>-6.750 -8.570 2.510 0 0.00000 0.00000</pose>
@@ -1272,6 +1274,7 @@
             <ambient>0.13 0.18 0.19 1</ambient>
             <diffuse>0.13 0.18 0.19 1</diffuse>
           </material>
+          <transparency>0.75</transparency>
         </visual>
         <visual name="facade_68_visual">
           <pose>2.250 -8.570 2.510 0 0.00000 0.00000</pose>
@@ -1649,6 +1652,7 @@
             <ambient>0.13 0.18 0.19 1</ambient>
             <diffuse>0.13 0.18 0.19 1</diffuse>
           </material>
+          <transparency>0.75</transparency>
         </visual>
         <visual name="facade_85_visual">
           <pose>6.750 -8.570 2.510 0 0.00000 0.00000</pose>
@@ -2083,6 +2087,7 @@
             <ambient>0.13 0.18 0.19 1</ambient>
             <diffuse>0.13 0.18 0.19 1</diffuse>
           </material>
+          <transparency>0.75</transparency>
         </visual>
         <visual name="facade_104_visual">
           <pose>-6.750 9.110 2.510 0 0.00000 0.00000</pose>
@@ -2460,6 +2465,7 @@
             <ambient>0.13 0.18 0.19 1</ambient>
             <diffuse>0.13 0.18 0.19 1</diffuse>
           </material>
+          <transparency>0.75</transparency>
         </visual>
         <visual name="facade_121_visual">
           <pose>-2.250 9.110 2.510 0 0.00000 0.00000</pose>
@@ -2837,6 +2843,7 @@
             <ambient>0.13 0.18 0.19 1</ambient>
             <diffuse>0.13 0.18 0.19 1</diffuse>
           </material>
+          <transparency>0.75</transparency>
         </visual>
         <visual name="facade_138_visual">
           <pose>2.250 9.110 2.510 0 0.00000 0.00000</pose>
@@ -3214,6 +3221,7 @@
             <ambient>0.13 0.18 0.19 1</ambient>
             <diffuse>0.13 0.18 0.19 1</diffuse>
           </material>
+          <transparency>0.75</transparency>
         </visual>
         <visual name="facade_155_visual">
           <pose>6.750 9.110 2.510 0 0.00000 0.00000</pose>
@@ -3629,6 +3637,7 @@
             <ambient>0.13 0.18 0.19 1</ambient>
             <diffuse>0.13 0.18 0.19 1</diffuse>
           </material>
+          <transparency>0.75</transparency>
         </visual>
         <visual name="facade_174_visual">
           <pose>9.110 -6.750 2.510 0 0.00000 0.00000</pose>
@@ -4006,6 +4015,7 @@
             <ambient>0.13 0.18 0.19 1</ambient>
             <diffuse>0.13 0.18 0.19 1</diffuse>
           </material>
+          <transparency>0.75</transparency>
         </visual>
         <visual name="facade_191_visual">
           <pose>9.110 -2.250 2.510 0 0.00000 0.00000</pose>
@@ -4383,6 +4393,7 @@
             <ambient>0.13 0.18 0.19 1</ambient>
             <diffuse>0.13 0.18 0.19 1</diffuse>
           </material>
+          <transparency>0.75</transparency>
         </visual>
         <visual name="facade_208_visual">
           <pose>9.110 2.250 2.510 0 0.00000 0.00000</pose>
@@ -4760,6 +4771,7 @@
             <ambient>0.13 0.18 0.19 1</ambient>
             <diffuse>0.13 0.18 0.19 1</diffuse>
           </material>
+          <transparency>0.75</transparency>
         </visual>
         <visual name="facade_225_visual">
           <pose>9.110 6.750 2.510 0 0.00000 0.00000</pose>
@@ -5175,6 +5187,7 @@
             <ambient>0.13 0.18 0.19 1</ambient>
             <diffuse>0.13 0.18 0.19 1</diffuse>
           </material>
+          <transparency>0.75</transparency>
         </visual>
         <visual name="facade_244_visual">
           <pose>-8.570 -6.750 2.510 0 0.00000 0.00000</pose>
@@ -5552,6 +5565,7 @@
             <ambient>0.13 0.18 0.19 1</ambient>
             <diffuse>0.13 0.18 0.19 1</diffuse>
           </material>
+          <transparency>0.75</transparency>
         </visual>
         <visual name="facade_261_visual">
           <pose>-8.570 -2.250 2.510 0 0.00000 0.00000</pose>
@@ -5929,6 +5943,7 @@
             <ambient>0.13 0.18 0.19 1</ambient>
             <diffuse>0.13 0.18 0.19 1</diffuse>
           </material>
+          <transparency>0.75</transparency>
         </visual>
         <visual name="facade_278_visual">
           <pose>-8.570 2.250 2.510 0 0.00000 0.00000</pose>
@@ -6306,6 +6321,7 @@
             <ambient>0.13 0.18 0.19 1</ambient>
             <diffuse>0.13 0.18 0.19 1</diffuse>
           </material>
+          <transparency>0.75</transparency>
         </visual>
         <visual name="facade_295_visual">
           <pose>-8.570 6.750 2.510 0 0.00000 0.00000</pose>
