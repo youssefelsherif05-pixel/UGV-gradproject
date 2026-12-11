@@ -6,6 +6,8 @@ import time
 import sys
 import threading
 
+from os import environ
+
 import cv2
 import numpy as np
 import rclpy
@@ -22,6 +24,9 @@ from tf2_ros import Buffer, TransformListener
 from PyQt5.QtCore import Qt, QTimer
 from PyQt5.QtGui import QImage, QPixmap
 from PyQt5.QtWidgets import QApplication, QLabel
+
+
+NORMAL_SHARPEN = environ.get('UGV_NORMAL_SHARPEN') == '1'
 
 
 class Feeds(Node):
@@ -236,7 +241,10 @@ class Dashboard(QLabel):
                 )
                 if index == 0:
                     bgr = bgr.copy()
-                    if self.feeds.vision_mode == 'night':
+                    if vision == 'normal' and NORMAL_SHARPEN:
+                        blurred = cv2.GaussianBlur(bgr, (3, 3), 0)
+                        bgr = cv2.addWeighted(bgr, 1.30, blurred, -0.30, 0)
+                    elif self.feeds.vision_mode == 'night':
                         gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
                         bright = cv2.convertScaleAbs(
                             gray, alpha=1.5, beta=20
