@@ -439,7 +439,7 @@ class Dashboard(QLabel):
             self.photo_polygon = self.project_photo()
             xy = self.feeds.odom_xy
             if (not self.photo_marked and self.photo_polygon is not None
-                    and xy is not None and math.dist(xy, (0.0, 8.59)) <= 3.90):
+                    and xy is not None and math.dist(xy, (0.0, 8.59)) <= 4.5):
                 self.photo_warning = True
 
         self.feeds.hold_pub.publish(Bool(data=self.pending_station is not None))

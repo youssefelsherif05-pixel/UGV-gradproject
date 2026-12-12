@@ -93,14 +93,12 @@ def generate_launch_description():
     )
 
     scan_ready = wait_for(
-        'timeout 6 ros2 topic echo /scan --once --field range_max '
+        'timeout 6 ros2 topic echo /scan sensor_msgs/msg/LaserScan --qos-reliability best_effort --once --field range_max '
         '>/dev/null 2>&1')
     map_ready = wait_for(
-        'timeout 8 ros2 topic echo /map --once --field info '
+        'timeout 8 ros2 topic echo /map nav_msgs/msg/OccupancyGrid --qos-durability transient_local --qos-reliability reliable --once --field info '
         '>/dev/null 2>&1')
-    nav_ready = wait_for(
-        "timeout 6 ros2 lifecycle get /bt_navigator 2>/dev/null "
-        "| grep -q 'active \\[3\\]'")
+    nav_ready = wait_for('timeout 6 ros2 service call /bt_navigator/get_state lifecycle_msgs/srv/GetState \'{}\' 2>/dev/null | grep -Fq "label=\'active\'"')
 
     return LaunchDescription([
         world_arg, explorer_arg, gazebo_arg, rviz_arg, dashboard_arg,
